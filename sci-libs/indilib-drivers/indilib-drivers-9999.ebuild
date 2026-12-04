@@ -74,6 +74,8 @@ IUSE_INDILIB_DRIVERS="
 	talon6
 	ticfocuser-ng
 	toupbase
+	tyr
+	weather-mqtt
 	webcam
 	weewx-json
 "
@@ -165,6 +167,8 @@ RDEPEND="
 	indilib_drivers_toupbase? (
 		amd64? ( ~sci-libs/indilib-driver-toupbase-${PV} )
 	)
+	indilib_drivers_tyr? ( ~sci-libs/indilib-driver-tyr-${PV} )
+	indilib_drivers_weather-mqtt? ( ~sci-libs/indilib-driver-weather-mqtt-${PV} )
 	indilib_drivers_webcam? ( ~sci-libs/indilib-driver-webcam-${PV} )
 	indilib_drivers_weewx-json? ( ~sci-libs/indilib-driver-weewx-json-${PV} )
 "
