@@ -3,22 +3,25 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..13} )
-
-if [[ ${PV} == 9999* ]]; then
-	inherit git-r3
-	EGIT_REPO_URI="https://gitlab.com/librespacefoundation/satnogs/gr-satnogs.git"
-else
-	MY_P="${PN}-v${PV}"
-	SRC_URI="https://gitlab.com/librespacefoundation/satnogs/gr-satnogs/-/archive/v${PV}/${MY_P}.tar.bz2 -> ${P}.tar.bz2"
-	S="${WORKDIR}/${MY_P}"
-	KEYWORDS="~amd64"
-fi
+PYTHON_COMPAT=( python3_{11..14} )
 
 inherit cmake python-single-r1
 
 DESCRIPTION="GNU Radio decoder for various scientific and academic sattelites"
 HOMEPAGE="https://gitlab.com/librespacefoundation/satnogs/gr-satnogs"
+
+if [[ ${PV} == "9999" ]]; then
+	inherit git-r3
+	EGIT_REPO_URI="https://gitlab.com/librespacefoundation/satnogs/gr-satnogs.git"
+else
+	CRCPP_COMMIT="62d4791877a636fa4b51acc9181c65ac89364372"
+
+	MY_P="${PN}-v${PV}"
+	SRC_URI="https://gitlab.com/librespacefoundation/satnogs/gr-satnogs/-/archive/v${PV}/${MY_P}.tar.bz2 -> ${P}.tar.bz2"
+	SRC_URI+=" https://github.com/d-bahr/CRCpp/archive/${CRCPP_COMMIT}.tar.gz -> CRCpp-${CRCPP_COMMIT}.tar.gz"
+	S="${WORKDIR}/${MY_P}"
+	KEYWORDS="amd64"
+fi
 
 LICENSE="GPL-3"
 SLOT="0/${PV}"
@@ -57,10 +60,20 @@ pkg_setup() {
 	use python && python-single-r1_pkg_setup
 }
 
+src_prepare() {
+	cmake_src_prepare
+
+	if [[ ${PV} != "9999" ]]; then
+		rm -r "${S}/CRCpp" || die
+		mv "${WORKDIR}/CRCpp-${CRCPP_COMMIT}" "${S}/CRCpp" || die
+	fi
+}
+
 src_configure() {
 	local mycmakeargs=(
 		-DENABLE_DOXYGEN=$(usex doc)
 		-DENABLE_PYTHON=$(usex python)
+		-DENABLE_TESTING=TRUE
 		-DPYTHON_EXECUTABLE="${PYTHON}"
 	)
 	cmake_src_configure
