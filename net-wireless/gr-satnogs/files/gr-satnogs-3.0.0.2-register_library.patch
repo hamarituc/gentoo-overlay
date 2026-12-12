@@ -1,0 +1,33 @@
+diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
+index 5056ab3..6724d81 100644
+--- a/lib/CMakeLists.txt
++++ b/lib/CMakeLists.txt
+@@ -109,7 +109,7 @@ endif(APPLE)
+ # Install built library files
+ # ##############################################################################
+ include(GrMiscUtils)
+-gr_library_foo(gnuradio-satnogs)
++gr_register_library(gnuradio-satnogs)
+ 
+ # ##############################################################################
+ # Print summary
+diff --git a/lib/code/CMakeLists.txt b/lib/code/CMakeLists.txt
+index 506c3bf..8611b8f 100644
+--- a/lib/code/CMakeLists.txt
++++ b/lib/code/CMakeLists.txt
+@@ -42,4 +42,4 @@ endif(APPLE)
+ # Install built library files
+ # ##############################################################################
+ include(GrMiscUtils)
+-gr_library_foo(gnuradio-satnogs-code)
++gr_register_library(gnuradio-satnogs-code)
+diff --git a/lib/libfec/CMakeLists.txt b/lib/libfec/CMakeLists.txt
+index ebdc00f..57e1882 100644
+--- a/lib/libfec/CMakeLists.txt
++++ b/lib/libfec/CMakeLists.txt
+@@ -253,4 +253,4 @@ endif(APPLE)
+ # Install built library files
+ # ##############################################################################
+ include(GrMiscUtils)
+-gr_library_foo(gnuradio-satnogs-fec)
++gr_register_library(gnuradio-satnogs-fec)
