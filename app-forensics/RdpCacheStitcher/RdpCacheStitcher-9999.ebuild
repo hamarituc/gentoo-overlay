@@ -5,7 +5,7 @@ EAPI=8
 
 inherit qmake-utils
 
-DESCRIPTION="A tool that supports reconstructing useful images out of RDP cache bitmaps."
+DESCRIPTION="A tool that supports reconstructing useful images out of RDP cache bitmaps"
 HOMEPAGE="https://github.com/BSI-Bund/RdpCacheStitcher"
 
 if [[ ${PV} == "9999" ]]; then
