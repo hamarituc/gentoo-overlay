@@ -36,4 +36,5 @@ BDEPEND="
 	)
 "
 
+EPYTEST_PLUGINS=( pytest-asyncio )
 distutils_enable_tests pytest
