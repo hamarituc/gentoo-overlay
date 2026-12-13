@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake udev
 
-DESCRIPTION="Udev rules and firmware for ZWO Optics ASI cameras."
+DESCRIPTION="Udev rules and firmware for ZWO Optics ASI cameras"
 HOMEPAGE="http://indilib.org"
 
 if [[ ${PV} == "9999" ]]; then
