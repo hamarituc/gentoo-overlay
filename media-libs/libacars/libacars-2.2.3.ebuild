@@ -18,14 +18,25 @@ fi
 
 LICENSE="MIT"
 SLOT="0"
+IUSE="+json +xml +zlib"
 
 DEPEND="
-	dev-libs/jansson:=
-	dev-libs/libxml2:=
-	virtual/zlib:=
+	json? ( dev-libs/jansson:= )
+	xml? ( dev-libs/libxml2:= )
+	zlib? ( virtual/zlib:= )
 "
 RDEPEND="${DEPEND}"
 
 PATCHES=(
 	"${FILESDIR}/${P}-static.patch"
 )
+
+src_configure() {
+	local mycmakeargs=(
+		-DJANSSON=$(usex json ON OFF)
+		-DLIBXML2=$(usex xml ON OFF)
+		-DZLIB=$(usex zlib ON OFF)
+	)
+
+	cmake_src_configure
+}
