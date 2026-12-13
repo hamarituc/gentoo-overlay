@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake
 
-DESCRIPTION="INDI driver for GPS NMEA data sources."
+DESCRIPTION="INDI driver for GPS NMEA data sources"
 HOMEPAGE="http://indilib.org"
 
 if [[ ${PV} == "9999" ]]; then
