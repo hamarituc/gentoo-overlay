@@ -37,4 +37,5 @@ PATCHES=(
 	"${FILESDIR}/${P}-argv.patch"
 )
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest

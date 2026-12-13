@@ -32,4 +32,5 @@ RDEPEND="
 	>=dev-util/unicorn-2.0.1:=[python,${PYTHON_USEDEP}]
 "
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
