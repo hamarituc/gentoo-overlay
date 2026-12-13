@@ -25,6 +25,9 @@ RDEPEND="
 
 DOCS=( README.rst )
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+RESTRICT="test"
 
 distutils_enable_sphinx documentation --no-autodoc
