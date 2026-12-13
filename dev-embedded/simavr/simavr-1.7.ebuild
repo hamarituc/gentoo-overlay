@@ -17,9 +17,9 @@ fi
 LICENSE="GPL-3"
 SLOT="0"
 
-PATCHES="
-	${FILESDIR}/${PN}-install.patch
-"
+PATCHES=(
+	"${FILESDIR}/${PN}-install.patch"
+)
 
 src_compile() {
 	emake build-simavr
