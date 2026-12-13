@@ -16,7 +16,7 @@ S="${WORKDIR}/xtract-${MY_PV}"
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="amd64 ~arm64 x86"
+KEYWORDS="amd64 arm64 x86"
 
 RDEPEND="dev-python/python-magic[${PYTHON_USEDEP}]"
 DEPEND="${RDEPEND}"
