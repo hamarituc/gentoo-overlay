@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake
 
-DESCRIPTION="INDI driver for controlling power distribution from a Raspberry Pi usinng the GPIO pins."
+DESCRIPTION="INDI driver for controlling power distribution from a Raspberry Pi GPIO pins"
 HOMEPAGE="http://indilib.org"
 
 if [[ ${PV} == "9999" ]]; then
