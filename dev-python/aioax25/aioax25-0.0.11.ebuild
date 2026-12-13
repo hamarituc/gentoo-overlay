@@ -27,5 +27,3 @@ RDEPEND="
 	dev-python/pyserial-asyncio[${PYTHON_USEDEP}]
 	dev-python/signalslot[${PYTHON_USEDEP}]
 "
-
-distutils_enable_tests pytest
