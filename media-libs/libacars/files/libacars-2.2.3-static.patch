@@ -1,0 +1,19 @@
+diff --git a/libacars/CMakeLists.txt b/libacars/CMakeLists.txt
+index b061c94..d5e31c7 100644
+--- a/libacars/CMakeLists.txt
++++ b/libacars/CMakeLists.txt
+@@ -196,14 +196,6 @@ if (HAVE_LD_VERSION_SCRIPT)
+ 	set_property (TARGET acars PROPERTY LINK_DEPENDS ${acars_ldscript})
+ endif()
+ 
+-add_library(acars_static ${acars_obj_files})
+-if(MSVC)
+-    # In order to build with ninja, we need static and shared .lib names to be different
+-    set_target_properties(acars_static PROPERTIES OUTPUT_NAME "acarsstatic-${LA_VERSION_MAJOR}")
+-else()
+-    set_target_properties(acars_static PROPERTIES OUTPUT_NAME "acars-${LA_VERSION_MAJOR}")
+-endif()
+-
+ configure_file(
+ 	"${CMAKE_CURRENT_SOURCE_DIR}/${PROJECT_NAME}.pc.in"
+ 	"${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}-${LA_VERSION_MAJOR}.pc"
