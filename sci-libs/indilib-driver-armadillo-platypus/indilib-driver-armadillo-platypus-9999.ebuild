@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake udev
 
-DESCRIPTION="INDI driver for Lunatico Astronomia Armadillo & Platypus controllers."
+DESCRIPTION="INDI driver for Lunatico Astronomia Armadillo & Platypus controllers"
 HOMEPAGE="http://indilib.org"
 
 if [[ ${PV} == "9999" ]]; then
