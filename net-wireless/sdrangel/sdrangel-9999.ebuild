@@ -32,6 +32,8 @@ RDEPEND="
 	>=dev-libs/serialDV-1.1.5:=
 	>=media-libs/codec2-1.1.1:=
 	media-libs/flac:=
+	media-libs/inmarsatc:=
+	media-libs/libacars:=
 	media-libs/hamlib:=
 	media-libs/opus:=
 	media-libs/opencv:=
