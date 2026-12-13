@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake
 
-DESCRIPTION="INDI driver for the LimeSDR series receivers."
+DESCRIPTION="INDI driver for the LimeSDR series receivers"
 HOMEPAGE="http://indilib.org"
 
 if [[ ${PV} == "9999" ]]; then
