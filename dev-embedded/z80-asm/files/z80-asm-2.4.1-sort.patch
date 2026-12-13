@@ -1,0 +1,34 @@
+--- a/z80-asm.c
++++ b/z80-asm.c
+@@ -122,9 +122,12 @@ parse_arg(char *arg,char **filename)
+ 
+ struct info{ char *label; int value; unsigned lineno; };
+ 
+-static int compare(const struct info *left, const struct info *right)
++static int compare(const void *left, const void *right)
+ {
+-   return  strcmp(left->label,right->label);
++   const struct info *l = left;
++   const struct info *r = right;
++
++   return  strcmp(l->label,r->label);
+ }   
+ 
+ int
+--- a/z80-mon.c
++++ b/z80-mon.c
+@@ -932,9 +934,12 @@ void finish(int signo)
+ }
+ 
+ 
+-static int compare_addr(const struct info *left, const struct info *right)
++static int compare_addr(const void *left, const void *right)
+ {
+-   return  left->value == right->value ? 0 : left->value < right->value ? -1:1;
++   const struct info *l = left;
++   const struct info *r = right;
++
++   return  l->value == r->value ? 0 : l->value < r->value ? -1:1;
+ }
+ 
+ 

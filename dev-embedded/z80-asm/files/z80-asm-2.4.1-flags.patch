@@ -1,0 +1,45 @@
+--- a/Makefile
++++ b/Makefile
+@@ -30,11 +30,8 @@
+  MONI=z80-mon.exe
+ endif
+ 
+-CC=	gcc
+-CFLAGS=-O2 -Wall -D$(ZZ) -D$(SYSTEM) $(DEFINES) -W -Wstrict-prototypes \
+-       -Wno-parentheses -fomit-frame-pointer -falign-functions=0
+-LDFLAGS=
++CFLAGS+=-D$(ZZ) -D$(SYSTEM) $(DEFINES)
+
+ all:
+ 	cd hardware; $(MAKE) SYSTEM=$(SYSTEM) DEFINES="-D$(ZZZ) -D$(SYSTEM) $(DEFINES)" hard.a
+ 	make $(ASM)
+@@ -118,6 +113,6 @@
+ 
+ 
+ $(ASM): z80-asm.o dummy.o asm.a $(HW)
+-	gcc -lc -o $(ASM) z80-asm.o dummy.o asm.a $(HW)
++	$(CC) -lc -o $(ASM) z80-asm.o dummy.o asm.a $(HW)
+ $(MONI): z80-mon.o cpu.a console.o asm.a $(HW)
+-	gcc -lc -o $(MONI) z80-mon.o cpu.a console.o asm.a $(HW)
++	$(CC) -lc -o $(MONI) z80-mon.o cpu.a console.o asm.a $(HW)
+--- a/hardware/Makefile
++++ b/hardware/Makefile
+@@ -17,7 +17,7 @@ else
+ endif
+ 
+ CC=		gcc
+-CFLAGS=-O2 -Wall -D$(SYSTEM) $(DEFINES) -W -Wstrict-prototypes \
++CFLAGS+=-O2 -Wall -D$(SYSTEM) $(DEFINES) -W -Wstrict-prototypes \
+        -Wno-parentheses -fomit-frame-pointer -falign-functions=0
+ LDFLAGS=
+ 
+--- a/programs/Makefile
++++ b/programs/Makefile
+@@ -1,6 +1,6 @@
+ RM=rm -f
+ CC=	gcc
+-CFLAGS=-O2 -Wall -W -Wstrict-prototypes -Wno-parentheses -fomit-frame-pointer -falign-functions=0
++CFLAGS+=-O2 -Wall -W -Wstrict-prototypes -Wno-parentheses -fomit-frame-pointer -falign-functions=0
+ LDFLAGS=
+ 
+ all: make_header opcodes
