@@ -29,11 +29,14 @@ fi
 LICENSE="GPL-2+"
 SLOT="0"
 IUSE="examples"
-RESTRICT="test"
+RESTRICT="!test? ( test )"
 
 RDEPEND="
 	dev-lang/swig
 	dev-python/asn1crypto[${PYTHON_USEDEP}]
+"
+BDEPEND="
+	test? ( dev-libs/softhsm )
 "
 
 DOCS=( README.md )
@@ -45,3 +48,11 @@ python_install_all() {
 
 	distutils-r1_python_install_all
 }
+
+src_test() {
+	local -x PYKCS11LIB=/usr/lib64/softhsm/libsofthsm2.so
+
+	distutils-r1_src_test
+}
+
+distutils_enable_tests unittest
